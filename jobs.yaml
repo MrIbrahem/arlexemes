@@ -6,5 +6,5 @@
 - name: sparql
   command: "$HOME/shs/sparql.sh"
   schedule: '1 * * * *'
-  image: tf-python39
+  image: python3.13
   emails: none
