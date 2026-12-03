@@ -4,9 +4,16 @@ Main entry point for the web application
 """
 
 import sys
+from pathlib import Path
 
-from load_env import _env_file_path  # noqa: F401
+from dotenv import load_dotenv
+
 from main_app import create_app
+
+_env_file_path = Path(__file__).parents[2] / ".env"
+
+if _env_file_path.exists():
+    load_dotenv(str(_env_file_path))
 
 app = create_app()
 
