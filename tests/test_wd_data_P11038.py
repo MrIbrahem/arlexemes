@@ -1,12 +1,12 @@
 """
-Tests for wd_data_P11038.py - WD Data operations bot
+Tests for wd_data_p11038_wd.py - WD Data operations bot
 """
 
 from unittest.mock import patch
 
 import pytest
 
-from src.main_app.wd_data_bots.wd_data_P11038 import (
+from src.main_app.wd_data_bots.wd_data_p11038_wd import (
     WDDataBot,
     count_all_p11038,
     count_lemmas_p11038,
@@ -18,7 +18,7 @@ from src.main_app.wd_data_bots.wd_data_P11038 import (
 @pytest.fixture
 def mock_fetch_all():
     """Mock fixture for fetch_all function"""
-    with patch("src.main_app.wd_data_bots.wd_data_P11038.fetch_all") as mock:
+    with patch("src.main_app.wd_data_bots.wd_data_p11038_wd.fetch_all") as mock:
         yield mock
 
 

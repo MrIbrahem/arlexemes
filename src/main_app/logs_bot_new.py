@@ -8,7 +8,7 @@ from typing import Any
 
 from flask import Request
 
-from main_app.wd_data_bots.wd_data_P11038 import count_all_p11038, get_lemmas
+from main_app.wd_data_bots.wd_data_p11038_wd import count_all_p11038, get_lemmas
 
 # from types import SimpleNamespace
 

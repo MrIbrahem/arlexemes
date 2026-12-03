@@ -8,20 +8,20 @@ from main_app.bots.not_in_db_bot import get_not_in_db
 
 import tqdm
 
-from ..sparql_bots.render import render_sparql_P11038_grouped
+from ..sparql_bots.render import render_sparql_p11038_grouped
 from .match_sparql import in_sql
 
 
-def get_wd_not_insql(tab_P11038, insql_lemma, insql_sama):
+def get_wd_not_insql(tab_p11038, insql_lemma, insql_sama):
     # ---
-    if not tab_P11038:
+    if not tab_p11038:
         return []
     # ---
     no_data_tab = []
     # ---
     has_data_multi = 0
     # ---
-    for _x, y in tqdm.tqdm(tab_P11038.items(), total=len(tab_P11038)):
+    for _x, y in tqdm.tqdm(tab_p11038.items(), total=len(tab_p11038)):
         # ---
         has_data_set = []
         has_data = []
@@ -69,9 +69,9 @@ def get_not_in_db(limit=0):
     print(f"SPARQL exec_time: {sparql_exec_time}")
     print(f"DB exec_time: {db_exec_time}")
     # ---
-    tab_P11038, sparql_exec_time = render_sparql_P11038_grouped()
+    tab_p11038, sparql_exec_time = render_sparql_p11038_grouped()
     # ---
-    result = get_wd_not_insql(tab_P11038, insql_lemma, insql_sama)
+    result = get_wd_not_insql(tab_p11038, insql_lemma, insql_sama)
     # ---
     if limit > 0 and len(result) > limit:
         result = result[:limit]

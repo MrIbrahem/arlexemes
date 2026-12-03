@@ -7,19 +7,19 @@ import json
 import time
 from dataclasses import dataclass
 from functools import wraps
-from typing import Any, Dict, Tuple
+from typing import Any
 
 from flask import Flask, Response, g, render_template, request, session
 
 from . import logs_bot_new
 from .bots.not_in_db_bot import get_not_in_db
-from .sparql_bots import sparql_bot
 from .sparql_bots.render import (
     render_duplicate,
     render_duplicate_by_category,
-    render_sparql_P11038_grouped,
+    render_sparql_p11038_grouped,
 )
-from .wd_data_bots.wd_data_P11038 import count_all_p11038, get_lemmas
+from .sparql_bots.sparql_bot import SPARQLBot
+from .wd_data_bots.wd_data_p11038_wd import count_all_p11038, get_lemmas
 
 
 @dataclass
@@ -160,7 +160,7 @@ def create_app() -> Flask:
     @app.route("/autocomplete", methods=["GET"])
     def autocomplete() -> Response:
         """Autocomplete endpoint for search functionality"""
-        return sparql_bot.search(request.args)
+        return SPARQLBot().search(request.args)
 
     @app.route("/list", methods=["GET"])
     def list_lexemes() -> str:
@@ -177,18 +177,18 @@ def create_app() -> Flask:
     # =================================
 
     @app.route("/P11038/logs", methods=["GET"])
-    def P11038_logs() -> str:
+    def p11038_logs() -> str:
         """Page for viewing logs with filtering"""
         result, db_exec_time = logs_bot_new.find_logs(request)
         time_tab = {"db_exec_time": db_exec_time}
         return render_template("P11038/logs_new.html", result=result, time_tab=time_tab)
 
     @app.route("/P11038/wd", methods=["GET"])
-    def P11038_wd() -> str:
+    def p11038_wd() -> str:
         """Page for P11038 data with grouping"""
         limit = int(request.args.get("limit", 100))
-        wd_count, _ = sparql_bot.count_arabic_with_P11038()
-        split_by_cat, sparql_exec_time = render_sparql_P11038_grouped(limit=limit, group_it=True)
+        wd_count, _ = SPARQLBot().count_arabic_with_p11038()
+        split_by_cat, sparql_exec_time = render_sparql_p11038_grouped(limit=limit, group_it=True)
 
         time_tab = {"sparql_exec_time": sparql_exec_time}
         return render_template(

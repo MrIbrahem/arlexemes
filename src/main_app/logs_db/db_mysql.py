@@ -1,8 +1,8 @@
 import logging
 import time
+from collections.abc import Sequence
 from contextlib import contextmanager
 from typing import Any
-from collections.abc import Sequence
 
 import pymysql
 from pymysql import MySQLError
@@ -20,10 +20,8 @@ class DatabaseConnectionError(Exception):
     """Custom exception for database connection errors"""
 
 
-
 class DatabaseQueryError(Exception):
     """Custom exception for database query errors"""
-
 
 
 @contextmanager

@@ -12,9 +12,8 @@ from typing import Any
 
 import tqdm
 
-path_1 = Path(__file__).parent.parent.parent
-
-sys.path.append(str(path_1))
+if path_1 := Path(__file__).parent.parent.parent:
+    sys.path.append(str(path_1))
 
 from main_app.bots.match_sparql import in_sql
 from main_app.logs_db.insert import insert_multi_lemmas

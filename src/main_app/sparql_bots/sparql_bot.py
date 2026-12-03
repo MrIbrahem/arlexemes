@@ -33,10 +33,8 @@ class SPARQLQueryError(Exception):
     """Custom exception for SPARQL query errors"""
 
 
-
 class SPARQLConnectionError(Exception):
     """Custom exception for SPARQL connection errors"""
-
 
 
 class SPARQLBot:
@@ -59,7 +57,7 @@ class SPARQLBot:
         try:
             sparql = self._create_sparql_wrapper(query, timeout=timeout)
             data = sparql.query().convert()
-            return data
+            return data  # pyright: ignore[reportReturnType]
         except TimeoutError:
             error_msg = f"Connection to {ENDPOINT_URL} timed out"
             logger.error(error_msg)
@@ -87,7 +85,7 @@ class SPARQLBot:
         if self.cache_enabled and query in sparql_cache:
             logger.info(f"Cache hit for query: {query[:100]}...")
             err_bot.log_error("SPARQL Cache Hit", f"Query retrieved from cache: {query}")
-            return sparql_cache[query], ""
+            return sparql_cache[query], ""  # pyright: ignore[reportReturnType]
 
         try:
             data = self._execute_query(query, timeout=timeout)
@@ -98,8 +96,10 @@ class SPARQLBot:
             return {}, str(e)
 
     def get_results(
-        self, query: str, timeout: int = TIMEOUT, get_err: bool = False
-    ) -> tuple[list[dict[str, Any]], float, str | None]:
+        self,
+        query: str,
+        timeout: int = TIMEOUT,
+    ) -> tuple[list[dict[str, Any]], float]:
         """Execute SPARQL query and format results"""
         start_time = time.time()
         data, err = self.safe_sparql_query(query, timeout=timeout)
@@ -123,8 +123,6 @@ class SPARQLBot:
         logger.info(f"SPARQL execution time: {sparql_exec_time:.3f}s")
         err_bot.log_error("SPARQL time", sparql_exec_time)
 
-        if get_err:
-            return result, sparql_exec_time, err
         return result, sparql_exec_time
 
     @staticmethod
@@ -211,7 +209,7 @@ class SPARQLBot:
 
         return self.get_results(sparql_query)
 
-    def all_arabic_with_P11038_grouped(self, limit: int = 0) -> tuple[list[dict[str, Any]], float]:
+    def all_arabic_with_p11038_grouped(self, limit: int = 0) -> tuple[list[dict[str, Any]], float]:
         """Get Arabic lexemes with P11038 values, grouped"""
         sparql_query = """
             SELECT DISTINCT ?item ?lemma ?category ?categoryLabel
@@ -239,7 +237,7 @@ class SPARQLBot:
 
         return new_data, sparql_exec_time
 
-    def count_arabic_with_P11038(self) -> tuple[int, float]:
+    def count_arabic_with_p11038(self) -> tuple[int, float]:
         """Count Arabic lexemes with P11038"""
         sparql_query = """
             SELECT (count(DISTINCT ?item) as ?count)
@@ -255,7 +253,7 @@ class SPARQLBot:
             return int(data[0]["count"]), sparql_exec_time
         return 0, sparql_exec_time
 
-    def find_duplicates(self, limit: int = 100) -> tuple[list[dict[str, Any]], float, str]:
+    def find_duplicates(self, limit: int = 100) -> tuple[list[dict[str, Any]], float]:
         """Find duplicate lemmas"""
         sparql_query = """
             SELECT ?lemma_fixed ?category
@@ -273,16 +271,9 @@ class SPARQLBot:
         if limit > 0:
             sparql_query += f" LIMIT {limit}"
 
-        return self.get_results(sparql_query, timeout=35, get_err=True)
+        return self.get_results(sparql_query, timeout=35)
 
 
-# Global instance for backward compatibility
-s_bot = SPARQLBot()
-
-safe_sparql_query = s_bot.safe_sparql_query
-get_results = s_bot.get_results
-search = s_bot.search
-all_arabic = s_bot.all_arabic
-all_arabic_with_P11038_grouped = s_bot.all_arabic_with_P11038_grouped
-count_arabic_with_P11038 = s_bot.count_arabic_with_P11038
-find_duplicates = s_bot.find_duplicates
+__all__ = [
+    "SPARQLBot",
+]

@@ -29,7 +29,6 @@ class DataBotError(Exception):
     """Custom exception for data bot errors"""
 
 
-
 class WDDataBot:
     """Bot for handling WD data operations"""
 

@@ -18,12 +18,12 @@ if path_1 := Path(__file__).parent.parent.parent:
     if Dir_main.exists():
         sys.path.append(str(Dir_main))
 
-from main_app.sparql_bots.render import render_sparql_P11038_grouped
+from main_app.sparql_bots.render import render_sparql_p11038_grouped
 from main_app.wd_data_bots import wd_data_table
 
 # wd_data_table.get_all_wd()
 # wd_data_table.insert_wd_id(wd_id="", wd_id_category="", lemma="")
-# wd_data_table.insert_multi_wd_data_P11038(data=[{"wd_data_id":"wd_data_id", "value":"value"}])
+# wd_data_table.insert_multi_wd_data_p11038(data=[{"wd_data_id":"wd_data_id", "value":"value"}])
 
 
 def insert_new_items(in_wd_data, in_db):
@@ -48,7 +48,7 @@ def update_wd():
     # ---
     print(f"in_db: {len(in_db)}")
     # ---
-    in_wd_data, sparql_exec_time = render_sparql_P11038_grouped()
+    in_wd_data, sparql_exec_time = render_sparql_p11038_grouped()
     # ---
     print(f"in_wd_data: {len(in_wd_data)}")
     # ---
@@ -76,11 +76,11 @@ def update_wd():
     # ---
     P11038_data = {h: list(set(o)) for h, o in P11038_data.items()}
     # ---
-    dup_P11038_by_id = {e: r for e, r in P11038_by_id.items() if len(r) > 1}
+    dup_p11038_by_id = {e: r for e, r in P11038_by_id.items() if len(r) > 1}
     # ---
-    print(f"dup_P11038_by_id: {len(dup_P11038_by_id)}")
+    print(f"dup_p11038_by_id: {len(dup_p11038_by_id)}")
     # ---
-    wd_data_table.insert_multi_wd_data_P11038(data=P11038_data)
+    wd_data_table.insert_multi_wd_data_p11038(data=P11038_data)
 
 
 if __name__ == "__main__":
