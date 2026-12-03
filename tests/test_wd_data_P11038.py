@@ -7,9 +7,10 @@ import sys
 
 sys.path.insert(0, "D:/arlexemes_repo/python/src")
 
+from typing import Any, Dict, List, Tuple
+from unittest.mock import MagicMock, create_autospec, patch
+
 import pytest
-from unittest.mock import patch, MagicMock, create_autospec
-from typing import Tuple, List, Dict, Any
 
 
 @pytest.fixture
@@ -21,8 +22,8 @@ def mock_fetch_all():
 
 from src.main_app.wd_data_bots.wd_data_P11038 import (
     WDDataBot,
-    count_lemmas_p11038,
     count_all_p11038,
+    count_lemmas_p11038,
     get_lemmas,
     wd_bot,
 )

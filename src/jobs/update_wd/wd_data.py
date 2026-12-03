@@ -5,9 +5,11 @@ python3 D:/arlexemes/python/src/jobs/update_wd/wd_data.py
 python3 www/python/src/jobs/update_wd/wd_data.py
 
 """
+
 import sys
-import tqdm
 from pathlib import Path
+
+import tqdm
 
 if path_1 := Path(__file__).parent.parent.parent:
     sys.argv.append("nocache")

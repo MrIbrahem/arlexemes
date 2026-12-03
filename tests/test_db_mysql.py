@@ -3,9 +3,10 @@
 Tests for db_mysql.py - Database operations module
 """
 
+from typing import Any, Dict, List, Optional, Tuple, Union
+from unittest.mock import MagicMock, patch
+
 import pytest
-from unittest.mock import patch, MagicMock
-from typing import List, Dict, Any, Tuple, Optional, Union
 
 from src.main_app.logs_db.db_mysql import DatabaseConnectionError, db_commit, fetch_all, get_connection, init_db
 

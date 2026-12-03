@@ -3,15 +3,16 @@
 Shared pytest fixtures for the Arabic Lexemes Analysis Tool
 """
 
-from unittest.mock import MagicMock
-import pytest
-
 import sys
 from pathlib import Path
+from unittest.mock import MagicMock
+
+import pytest
 
 path1 = Path(__file__).parent.parent
 
 sys.path.append(str(path1))
+
 
 @pytest.fixture
 def mock_sparql_bot():
@@ -43,6 +44,7 @@ def sample_sparql_results():
             ]
         },
     }
+
 
 @pytest.fixture
 def sample_lemmas_data():

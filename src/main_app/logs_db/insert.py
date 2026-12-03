@@ -4,6 +4,7 @@
 from .insert import insert_lemma
 
 """
+
 from ..wd_data_bots import wd_data_table
 from .db_mysql import db_commit, init_db
 

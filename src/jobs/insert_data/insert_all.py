@@ -4,6 +4,7 @@ python3 D:/arlexemes/python/src/jobs/insert_data/insert_all.py
 
 This script inserts lemma data from JSON files into the database.
 """
+
 import json
 import re
 import sys
