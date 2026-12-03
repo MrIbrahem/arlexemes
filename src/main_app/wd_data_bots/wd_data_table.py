@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 
 from wd_data_bots import wd_data_table
@@ -6,9 +5,10 @@ from wd_data_bots import wd_data_table
 # wd_data_table.get_all_by_value()  # [value,wd_id,wd_id_category,lemma]
 # wd_data_table.insert_wd_id(wd_id="", wd_id_category="", lemma="")
 # wd_data_table.insert_multi_wd_id(params) # (wd_id, wd_id_category, lemma)
-# wd_data_table.insert_multi_wd_data_P11038(data=[{"wd_data_id":"wd_data_id", "value":"value"}])
+# wd_data_table.insert_multi_wd_data_p11038(data=[{"wd_data_id":"wd_data_id", "value":"value"}])
 
 """
+
 from ..logs_db.db_mysql import db_commit, fetch_all, init_db
 
 
@@ -37,8 +37,8 @@ def count_all_wd_data():
     query = """
         SELECT
             COUNT(*) AS total_items,
-            SUM(CASE WHEN p.wd_data_id IS NOT NULL THEN 1 ELSE 0 END) AS with_P11038,
-            SUM(CASE WHEN p.wd_data_id IS NULL THEN 1 ELSE 0 END) AS without_P11038
+            SUM(CASE WHEN p.wd_data_id IS NOT NULL THEN 1 ELSE 0 END) AS with_p11038,
+            SUM(CASE WHEN p.wd_data_id IS NULL THEN 1 ELSE 0 END) AS without_p11038
         FROM
             wd_data d
         LEFT JOIN
@@ -55,8 +55,8 @@ def count_all_wd_data():
     # ---
     data = {
         "all": result["total_items"],
-        "with": result["with_P11038"],
-        "without": result["without_P11038"],
+        "with": result["with_p11038"],
+        "without": result["without_p11038"],
     }
     # ---
     return data
@@ -163,7 +163,7 @@ def insert_multi_wd_id(params):
     return result
 
 
-def insert_multi_wd_data_P11038(data):
+def insert_multi_wd_data_p11038(data):
     # ---
     query = """
         INSERT IGNORE INTO wd_data_p11038 (wd_data_id, value)
@@ -176,7 +176,7 @@ def insert_multi_wd_data_P11038(data):
         for value in values:
             data_new.append({"wd_data_id": lid, "value": value})
     # ---
-    print(f"insert_multi_wd_data_P11038: {len(data_new)}")
+    print(f"insert_multi_wd_data_p11038: {len(data_new)}")
     # ---
     params = [
         (

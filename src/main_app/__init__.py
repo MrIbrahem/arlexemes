@@ -7,19 +7,19 @@ import json
 import time
 from dataclasses import dataclass
 from functools import wraps
-from typing import Any, Dict, Tuple
+from typing import Any
 
 from flask import Flask, Response, g, render_template, request, session
 
 from . import logs_bot_new
 from .bots.not_in_db_bot import get_not_in_db
-from .sparql_bots import sparql_bot
 from .sparql_bots.render import (
     render_duplicate,
     render_duplicate_by_category,
-    render_sparql_P11038_grouped,
+    render_sparql_p11038_grouped,
 )
-from .wd_data_bots.wd_data_P11038 import count_all_p11038, get_lemmas
+from .sparql_bots.sparql_bot import SPARQLBot
+from .wd_data_bots.wd_data_p11038_wd import count_all_p11038, get_lemmas
 
 
 @dataclass
@@ -59,7 +59,7 @@ def track_performance(func):
     return wrapper
 
 
-def jsonify(data: Dict[str, Any], **kwargs) -> Response:
+def jsonify(data: dict[str, Any], **kwargs) -> Response:
     """Create JSON response with performance metrics"""
     execution_time = 0.0
     if hasattr(g, "start_time"):
@@ -94,7 +94,7 @@ def create_app() -> Flask:
         return response
 
     @app.context_processor
-    def inject_load_time() -> Dict[str, float]:
+    def inject_load_time() -> dict[str, float]:
         """Inject load time into template context"""
         load_time = getattr(g, "load_time", 0.0)
         return {"load_time": load_time}
@@ -160,7 +160,7 @@ def create_app() -> Flask:
     @app.route("/autocomplete", methods=["GET"])
     def autocomplete() -> Response:
         """Autocomplete endpoint for search functionality"""
-        return sparql_bot.search(request.args)
+        return SPARQLBot().search(request.args)
 
     @app.route("/list", methods=["GET"])
     def list_lexemes() -> str:
@@ -177,18 +177,18 @@ def create_app() -> Flask:
     # =================================
 
     @app.route("/P11038/logs", methods=["GET"])
-    def P11038_logs() -> str:
+    def p11038_logs() -> str:
         """Page for viewing logs with filtering"""
         result, db_exec_time = logs_bot_new.find_logs(request)
         time_tab = {"db_exec_time": db_exec_time}
         return render_template("P11038/logs_new.html", result=result, time_tab=time_tab)
 
     @app.route("/P11038/wd", methods=["GET"])
-    def P11038_wd() -> str:
+    def p11038_wd() -> str:
         """Page for P11038 data with grouping"""
         limit = int(request.args.get("limit", 100))
-        wd_count, _ = sparql_bot.count_arabic_with_P11038()
-        split_by_cat, sparql_exec_time = render_sparql_P11038_grouped(limit=limit, group_it=True)
+        wd_count, _ = SPARQLBot().count_arabic_with_p11038()
+        split_by_cat, sparql_exec_time = render_sparql_p11038_grouped(limit=limit, group_it=True)
 
         time_tab = {"sparql_exec_time": sparql_exec_time}
         return render_template(
@@ -297,12 +297,12 @@ def create_app() -> Flask:
         return render_template("index.html", username=username)
 
     @app.errorhandler(404)
-    def page_not_found(e) -> Tuple[str, int]:
+    def page_not_found(e) -> tuple[str, int]:
         """Handle 404 errors"""
         return render_template("error.html", tt="invalid_url", error=str(e)), 404
 
     @app.errorhandler(500)
-    def internal_server_error(e) -> Tuple[str, int]:
+    def internal_server_error(e) -> tuple[str, int]:
         """Handle 500 errors"""
         return render_template("error.html", tt="unexpected_error", error=str(e)), 500
 

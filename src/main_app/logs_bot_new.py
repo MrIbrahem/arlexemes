@@ -1,15 +1,14 @@
-# -*- coding: utf-8 -*-
 """
 Logs bot for handling log operations with filtering and pagination
 """
 
 import logging
 from dataclasses import dataclass
-from typing import Any, Dict, List, Tuple
+from typing import Any
 
 from flask import Request
 
-from main_app.wd_data_bots.wd_data_P11038 import count_all_p11038, get_lemmas
+from main_app.wd_data_bots.wd_data_p11038_wd import count_all_p11038, get_lemmas
 
 # from types import SimpleNamespace
 
@@ -75,7 +74,7 @@ class LogsBot:
         )
         return params
 
-    def create_pagination_data(self, params: LogQueryParams, total_logs: int) -> Dict[str, int]:
+    def create_pagination_data(self, params: LogQueryParams, total_logs: int) -> dict[str, int]:
         """Create pagination data based on request arguments and total logs"""
         total_pages = (total_logs + params.per_page - 1) // params.per_page
         start_log = (params.page - 1) * params.per_page + 1
@@ -105,7 +104,7 @@ class LogsBot:
             logger.warning(f"Invalid order_by field: {order_by}, using default 'lemma_id'")
             return "lemma_id"
 
-    def get_lemmas_with_params(self, params: LogQueryParams) -> Tuple[List[Dict[str, Any]], float]:
+    def get_lemmas_with_params(self, params: LogQueryParams) -> tuple[list[dict[str, Any]], float]:
         """Get lemmas with specified parameters"""
         validated_order_by = self.validate_order_by(params.order_by)
 
@@ -118,11 +117,11 @@ class LogsBot:
         )
         return logs, db_exec_time
 
-    def format_counts(self, counts: Dict[str, int]) -> Dict[str, str]:
+    def format_counts(self, counts: dict[str, int]) -> dict[str, str]:
         """Format counts with thousand separators"""
         return {key: f"{value:,}" for key, value in counts.items()}
 
-    def find_logs(self, request: Request) -> Tuple[Dict[str, Any], float]:
+    def find_logs(self, request: Request) -> tuple[dict[str, Any], float]:
         """Main method to find logs with filtering and pagination"""
         # Get query parameters
         params = self.get_query_params(request)

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 Data bot for handling WD data operations
 Provides database operations for lemmas and P11038 data
@@ -6,7 +5,7 @@ Provides database operations for lemmas and P11038 data
 
 import logging
 from dataclasses import dataclass
-from typing import Any, Dict, List, Tuple
+from typing import Any
 
 from ..logs_db.db_mysql import fetch_all
 
@@ -29,8 +28,6 @@ class QueryParams:
 class DataBotError(Exception):
     """Custom exception for data bot errors"""
 
-    pass
-
 
 class WDDataBot:
     """Bot for handling WD data operations"""
@@ -46,7 +43,7 @@ class WDDataBot:
             "sama_lemma",
         ]
 
-    def _validate_order_params(self, order: str, order_by: str) -> Tuple[str, str]:
+    def _validate_order_params(self, order: str, order_by: str) -> tuple[str, str]:
         """Validate and normalize order parameters"""
         order = order.upper()
         if order not in ["ASC", "DESC"]:
@@ -61,12 +58,12 @@ class WDDataBot:
     def add_order_limit_offset(
         self,
         query: str,
-        params: List,
+        params: list,
         order_by: str,
         order: str,
         limit: int,
         offset: int,
-    ) -> Tuple[str, List]:
+    ) -> tuple[str, list]:
         """Add ORDER BY, LIMIT, and OFFSET to query"""
         order, valid_order_by = self._validate_order_params(order, order_by)
 
@@ -83,7 +80,7 @@ class WDDataBot:
 
         return query, params
 
-    def count_lemmas_p11038(self) -> Tuple[int, float]:
+    def count_lemmas_p11038(self) -> tuple[int, float]:
         """Count total lemmas in P11038 table"""
         query = "SELECT COUNT(*) AS total_rows FROM lemmas_p11038"
         result, db_exec_time = fetch_all(query, [], fetch_one=True)
@@ -98,7 +95,7 @@ class WDDataBot:
         total_rows = int(result["total_rows"])
         return total_rows, db_exec_time
 
-    def count_all_p11038(self) -> Tuple[Dict[str, int], float]:
+    def count_all_p11038(self) -> tuple[dict[str, int], float]:
         """Count all P11038 data with different filters"""
         query = """
             SELECT
@@ -161,7 +158,7 @@ class WDDataBot:
         order: str = "DESC",
         order_by: str = "id",
         filter_data: str = "with",
-    ) -> Tuple[List[Dict[str, Any]], float]:
+    ) -> tuple[list[dict[str, Any]], float]:
         """Get lemmas with optional filtering and pagination"""
 
         # Base query for data with P11038 values

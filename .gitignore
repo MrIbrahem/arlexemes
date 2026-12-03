@@ -12,9 +12,8 @@ src/insert_data1
 src/no_data_tab1.json
 src/no_data_tab.json
 src/static/js/duplicate_lemmas2.js
-src/static/js/‏‏duplicate_lemmas - نسخة.js
 src/logs/errors.log
 logs/errors.log
 .claude/
 .coverage
-src/.env
+.env

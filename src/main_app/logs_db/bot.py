@@ -1,5 +1,5 @@
-# -*- coding: utf-8 -*-
 """ """
+
 from .db_mysql import fetch_all
 
 
@@ -74,8 +74,10 @@ def get_all(
     return logs, db_exec_time
 
 
-def select(data={}, table_name="lemmas_p11038", limit=0, offset=0, order="DESC", order_by="id"):
+def select(data=None, table_name="lemmas_p11038", limit=0, offset=0, order="DESC", order_by="id"):
     # ---
+    if data is None:
+        data = {}
     query = f"SELECT * FROM {table_name} WHERE "
     # ---
     types = [

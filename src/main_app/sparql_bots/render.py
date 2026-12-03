@@ -1,6 +1,6 @@
 """
 
-from main_app.sparql_bots.render import render_sparql_P11038_grouped
+from main_app.sparql_bots.render import render_sparql_p11038_grouped
 
 """
 
@@ -8,9 +8,9 @@ import copy
 import re
 from collections import defaultdict
 
-from . import sparql_bot
+from .sparql_bot import SPARQLBot
 
-categoryLabels = {
+category_labels = {
     "Q24905": "فعل",
     "Q111029": "جذر",
     "Q1084": "اسم",
@@ -58,7 +58,7 @@ def split_data_by_category_dict(data):
         if category not in split_by_category:
             split_by_category[category] = {
                 "category": category,
-                "categoryLabel": item.get("categoryLabel") or categoryLabels.get(category, ""),
+                "categoryLabel": item.get("categoryLabel") or category_labels.get(category, ""),
                 "members": {},
             }
         # ---
@@ -67,18 +67,18 @@ def split_data_by_category_dict(data):
     return split_by_category
 
 
-def render_sparql_P11038_grouped(limit=0, group_it=False):
+def render_sparql_p11038_grouped(limit=0, group_it=False):
     # ---
-    # ab_P11038, sparql_exec_time = render_sparql_P11038_grouped()
+    # ab_p11038, sparql_exec_time = render_sparql_p11038_grouped()
     # ---
-    print("def render_sparql_P11038_grouped():")
+    print("def render_sparql_p11038_grouped():")
     # ---
     dup = 0
     # ---
     # ?item ?lemma ?category ?categoryLabel ?P11038_values
-    result, sparql_exec_time = sparql_bot.all_arabic_with_P11038_grouped(limit=limit)
+    result, sparql_exec_time = SPARQLBot().all_arabic_with_p11038_grouped(limit=limit)
     # ---
-    tab_P11038 = {}
+    tab_p11038 = {}
     # ---
     for x in result:
         item = x.get("item", "")
@@ -87,17 +87,17 @@ def render_sparql_P11038_grouped(limit=0, group_it=False):
         if not item or not P11038_values:
             continue
         # ---
-        if item not in tab_P11038:
-            tab_P11038[x["item"]] = x
+        if item not in tab_p11038:
+            tab_p11038[x["item"]] = x
         else:
             dup += 1
     # ---
-    print(f"\t render_sparql_P11038_grouped: result: {len(result)}, tab_P11038: {len(tab_P11038)}, dup: {dup}")
+    print(f"\t render_sparql_p11038_grouped: result: {len(result)}, tab_p11038: {len(tab_p11038)}, dup: {dup}")
     # ---
     if group_it:
-        tab_P11038 = split_data_by_category_dict(tab_P11038)
+        tab_p11038 = split_data_by_category_dict(tab_p11038)
     # ---
-    return tab_P11038, sparql_exec_time
+    return tab_p11038, sparql_exec_time
 
 
 def duplicates_work(members):
@@ -106,7 +106,7 @@ def duplicates_work(members):
     # ---
     members = copy.deepcopy(members)
     # ---
-    for qid, x in members.items():
+    for _qid, x in members.items():
         # ---
         lemma = re.sub(r"[\u064B-\u065F\u066A-\u06EF]$", "", x["lemma"])
         # ---
@@ -121,7 +121,7 @@ def duplicates_work(members):
 
 def render_duplicate_by_category(limit):
     # ---
-    result, sparql_exec_time = sparql_bot.all_arabic(limit)
+    result, sparql_exec_time = SPARQLBot().all_arabic(limit)
     # ---
     result = {x["item"]: x for x in result}
     # ---
@@ -143,7 +143,7 @@ def render_duplicate_by_category(limit):
 
 def render_duplicate(limit=0):
     # ---
-    result, sparql_exec_time, err = sparql_bot.find_duplicates()
+    result, sparql_exec_time = SPARQLBot().find_duplicates()
     # ---
     # result = {x['item']: x for x in result}
     # ---
@@ -159,7 +159,7 @@ def render_duplicate(limit=0):
             {
                 "lemma": tab["lemma_fixed"],
                 "category": tab["category"],
-                "categoryLabel": categoryLabels.get(tab["category"], ""),
+                "categoryLabel": category_labels.get(tab["category"], ""),
                 "members": [],
             },
         )
@@ -167,7 +167,7 @@ def render_duplicate(limit=0):
         lemmas = tab["lemmas"].split(",")
         items = tab["items"].split(",")
         # ---
-        for lemma, item in zip(lemmas, items):
+        for lemma, item in zip(lemmas, items, strict=False):
             # ---
             new[tab["lemma_fixed"]]["members"].append(
                 {
