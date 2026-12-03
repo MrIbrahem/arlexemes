@@ -1,24 +1,10 @@
-# -*- coding: utf-8 -*-
 """
 Tests for wd_data_P11038.py - WD Data operations bot
 """
 
-import sys
-
-sys.path.insert(0, "D:/arlexemes_repo/python/src")
-
-from typing import Any, Dict, List, Tuple
-from unittest.mock import MagicMock, create_autospec, patch
+from unittest.mock import patch
 
 import pytest
-
-
-@pytest.fixture
-def mock_fetch_all():
-    """Mock fixture for fetch_all function"""
-    with patch("src.main_app.wd_data_bots.wd_data_P11038.fetch_all") as mock:
-        yield mock
-
 
 from src.main_app.wd_data_bots.wd_data_P11038 import (
     WDDataBot,
@@ -27,6 +13,13 @@ from src.main_app.wd_data_bots.wd_data_P11038 import (
     get_lemmas,
     wd_bot,
 )
+
+
+@pytest.fixture
+def mock_fetch_all():
+    """Mock fixture for fetch_all function"""
+    with patch("src.main_app.wd_data_bots.wd_data_P11038.fetch_all") as mock:
+        yield mock
 
 
 class TestCountLemmasP11038:

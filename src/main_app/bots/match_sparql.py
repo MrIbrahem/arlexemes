@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 from main_app.bots.match_sparql import in_sql
 """

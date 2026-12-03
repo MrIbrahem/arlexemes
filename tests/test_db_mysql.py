@@ -1,9 +1,7 @@
-# -*- coding: utf-8 -*-
 """
 Tests for db_mysql.py - Database operations module
 """
 
-from typing import Any, Dict, List, Optional, Tuple, Union
 from unittest.mock import MagicMock, patch
 
 import pytest

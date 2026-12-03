@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 
 from wd_data_bots import wd_data_table

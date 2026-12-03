@@ -1,15 +1,13 @@
-# -*- coding: utf-8 -*-
 """
 SPARQL bot for interacting with Wikidata API
 Handles SPARQL queries with caching and error management
 """
 
 import logging
-import socket
 import sys
 import time
 import urllib.error
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
 
 from cachetools import TTLCache
 from SPARQLWrapper import JSON, SPARQLWrapper
@@ -34,13 +32,11 @@ simple_cache = {}
 class SPARQLQueryError(Exception):
     """Custom exception for SPARQL query errors"""
 
-    pass
 
 
 class SPARQLConnectionError(Exception):
     """Custom exception for SPARQL connection errors"""
 
-    pass
 
 
 class SPARQLBot:
@@ -58,13 +54,13 @@ class SPARQLBot:
         sparql.setTimeout(timeout)
         return sparql
 
-    def _execute_query(self, query: str, timeout: int = TIMEOUT) -> Dict[str, Any]:
+    def _execute_query(self, query: str, timeout: int = TIMEOUT) -> dict[str, Any]:
         """Execute SPARQL query with proper error handling"""
         try:
             sparql = self._create_sparql_wrapper(query, timeout=timeout)
             data = sparql.query().convert()
             return data
-        except socket.timeout:
+        except TimeoutError:
             error_msg = f"Connection to {ENDPOINT_URL} timed out"
             logger.error(error_msg)
             raise SPARQLConnectionError(error_msg) from None
@@ -85,7 +81,7 @@ class SPARQLBot:
             logger.error(error_msg)
             raise SPARQLQueryError(error_msg) from e
 
-    def safe_sparql_query(self, query: str, timeout: int = TIMEOUT) -> Tuple[Dict[str, Any], str]:
+    def safe_sparql_query(self, query: str, timeout: int = TIMEOUT) -> tuple[dict[str, Any], str]:
         """Execute SPARQL query with caching and error handling"""
         # Check cache first
         if self.cache_enabled and query in sparql_cache:
@@ -103,7 +99,7 @@ class SPARQLBot:
 
     def get_results(
         self, query: str, timeout: int = TIMEOUT, get_err: bool = False
-    ) -> Tuple[List[Dict[str, Any]], float, Optional[str]]:
+    ) -> tuple[list[dict[str, Any]], float, str | None]:
         """Execute SPARQL query and format results"""
         start_time = time.time()
         data, err = self.safe_sparql_query(query, timeout=timeout)
@@ -136,7 +132,7 @@ class SPARQLBot:
         """Create cache key for search operations"""
         return f"{term.strip()}|{data_source.strip()}"
 
-    def search(self, args: Dict[str, str]) -> Dict[str, Any]:
+    def search(self, args: dict[str, str]) -> dict[str, Any]:
         """Search for Arabic lexemes with caching"""
         term = args.get("term", "ا").strip()
         data_source = args.get("data_source", "").strip()
@@ -200,7 +196,7 @@ class SPARQLBot:
         else:
             return "VALUES ?category { wd:Q24905 wd:Q34698 wd:Q1084 } . "
 
-    def all_arabic(self, limit: int = 0) -> Tuple[List[Dict[str, Any]], float]:
+    def all_arabic(self, limit: int = 0) -> tuple[list[dict[str, Any]], float]:
         """Get all Arabic lexemes"""
         sparql_query = """
             SELECT DISTINCT ?lemma ?item ?category ?categoryLabel WHERE {
@@ -215,7 +211,7 @@ class SPARQLBot:
 
         return self.get_results(sparql_query)
 
-    def all_arabic_with_P11038_grouped(self, limit: int = 0) -> Tuple[List[Dict[str, Any]], float]:
+    def all_arabic_with_P11038_grouped(self, limit: int = 0) -> tuple[list[dict[str, Any]], float]:
         """Get Arabic lexemes with P11038 values, grouped"""
         sparql_query = """
             SELECT DISTINCT ?item ?lemma ?category ?categoryLabel
@@ -243,7 +239,7 @@ class SPARQLBot:
 
         return new_data, sparql_exec_time
 
-    def count_arabic_with_P11038(self) -> Tuple[int, float]:
+    def count_arabic_with_P11038(self) -> tuple[int, float]:
         """Count Arabic lexemes with P11038"""
         sparql_query = """
             SELECT (count(DISTINCT ?item) as ?count)
@@ -259,7 +255,7 @@ class SPARQLBot:
             return int(data[0]["count"]), sparql_exec_time
         return 0, sparql_exec_time
 
-    def find_duplicates(self, limit: int = 100) -> Tuple[List[Dict[str, Any]], float, str]:
+    def find_duplicates(self, limit: int = 100) -> tuple[list[dict[str, Any]], float, str]:
         """Find duplicate lemmas"""
         sparql_query = """
             SELECT ?lemma_fixed ?category

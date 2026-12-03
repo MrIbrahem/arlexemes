@@ -59,7 +59,7 @@ def track_performance(func):
     return wrapper
 
 
-def jsonify(data: Dict[str, Any], **kwargs) -> Response:
+def jsonify(data: dict[str, Any], **kwargs) -> Response:
     """Create JSON response with performance metrics"""
     execution_time = 0.0
     if hasattr(g, "start_time"):
@@ -94,7 +94,7 @@ def create_app() -> Flask:
         return response
 
     @app.context_processor
-    def inject_load_time() -> Dict[str, float]:
+    def inject_load_time() -> dict[str, float]:
         """Inject load time into template context"""
         load_time = getattr(g, "load_time", 0.0)
         return {"load_time": load_time}
@@ -297,12 +297,12 @@ def create_app() -> Flask:
         return render_template("index.html", username=username)
 
     @app.errorhandler(404)
-    def page_not_found(e) -> Tuple[str, int]:
+    def page_not_found(e) -> tuple[str, int]:
         """Handle 404 errors"""
         return render_template("error.html", tt="invalid_url", error=str(e)), 404
 
     @app.errorhandler(500)
-    def internal_server_error(e) -> Tuple[str, int]:
+    def internal_server_error(e) -> tuple[str, int]:
         """Handle 500 errors"""
         return render_template("error.html", tt="unexpected_error", error=str(e)), 500
 

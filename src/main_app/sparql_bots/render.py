@@ -106,7 +106,7 @@ def duplicates_work(members):
     # ---
     members = copy.deepcopy(members)
     # ---
-    for qid, x in members.items():
+    for _qid, x in members.items():
         # ---
         lemma = re.sub(r"[\u064B-\u065F\u066A-\u06EF]$", "", x["lemma"])
         # ---
@@ -167,7 +167,7 @@ def render_duplicate(limit=0):
         lemmas = tab["lemmas"].split(",")
         items = tab["items"].split(",")
         # ---
-        for lemma, item in zip(lemmas, items):
+        for lemma, item in zip(lemmas, items, strict=False):
             # ---
             new[tab["lemma_fixed"]]["members"].append(
                 {

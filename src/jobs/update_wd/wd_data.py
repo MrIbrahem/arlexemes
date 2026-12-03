@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 
 python3 D:/arlexemes/python/src/jobs/update_wd/wd_data.py

@@ -1,7 +1,8 @@
 import logging
 import time
 from contextlib import contextmanager
-from typing import Any, List, Optional, Sequence, Tuple, Union
+from typing import Any
+from collections.abc import Sequence
 
 import pymysql
 from pymysql import MySQLError
@@ -18,13 +19,11 @@ DB_CONFIG = load_db_config()
 class DatabaseConnectionError(Exception):
     """Custom exception for database connection errors"""
 
-    pass
 
 
 class DatabaseQueryError(Exception):
     """Custom exception for database query errors"""
 
-    pass
 
 
 @contextmanager
@@ -50,7 +49,7 @@ def get_connection():
 
 def db_commit(
     query: str,
-    params: Optional[Union[Tuple[Any, ...], Sequence[Tuple[Any, ...]]]] = None,
+    params: tuple[Any, ...] | Sequence[tuple[Any, ...]] | None = None,
     many: bool = False,
 ) -> bool:
     """Execute INSERT / UPDATE / DELETE queries with proper error handling"""
@@ -132,7 +131,7 @@ def init_db() -> bool:
     return success_count == len(tables_queries)
 
 
-def _fetch_all(query: str, params: Optional[Tuple] = None, fetch_one: bool = False) -> Union[List[dict], dict, None]:
+def _fetch_all(query: str, params: tuple | None = None, fetch_one: bool = False) -> list[dict] | dict | None:
     """Execute query and fetch results from MySQL database"""
     if params is None:
         params = ()
@@ -155,8 +154,8 @@ def _fetch_all(query: str, params: Optional[Tuple] = None, fetch_one: bool = Fal
 
 
 def fetch_all(
-    query: str, params: Optional[Tuple] = None, fetch_one: bool = False
-) -> Tuple[Union[List[dict], dict, None], float]:
+    query: str, params: tuple | None = None, fetch_one: bool = False
+) -> tuple[list[dict] | dict | None, float]:
     """Execute query and fetch results with execution time tracking"""
     # ---
     start_time = time.time()
